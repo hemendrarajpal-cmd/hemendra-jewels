@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMENDRA JEWELS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f7f5f0;
+ color:#222;
+}
+header{
+ background:#111;
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+header h1{
+ color:#d9bd79;
+ letter-spacing:3px;
+ margin:5px;
+}
+nav{
+ background:#222;
+ padding:14px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:10px;
+}
+.hero{
+ background:linear-gradient(120deg,#171717,#51432b);
+ color:white;
+ text-align:center;
+ padding:65px 15px;
+}
+.hero h2{color:#e6cc8b;font-size:30px}
+.btn{
+ background:#c5a45e;
+ color:#111;
+ padding:12px 20px;
+ border:0;
+ border-radius:5px;
+ cursor:pointer;
+ font-weight:bold;
+}
+section{padding:25px 15px}
+h2{text-align:center}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+.product{
+ background:white;
+ padding:12px;
+ border-radius:10px;
+ text-align:center;
+ box-shadow:0 2px 8px #ddd;
+}
+.product img{
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ border-radius:7px;
+}
+.product h3{font-size:16px}
+.price{color:#9a762e;font-weight:bold}
+.admin{
+ background:#fff;
+ padding:18px;
+ border-radius:10px;
+ margin:20px 0;
+}
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0;
+ border:1px solid #ccc;
+ border-radius:5px;
+}
+footer{
+ background:#111;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+@media(min-width:650px){
+ .products{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>HEMENDRA JEWELS</h1>
+<p>Purity • Trust • Tradition</p>
+</header>
+
+<nav>
+<a href="#home">होम</a>
+<a href="#products">कलेक्शन</a>
+<a href="#admin">एडमिन</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>शाही अंदाज़, चाँदी के साथ</h2>
+<p>आपका अपना भरोसेमंद ज्वेलरी स्टोर</p>
+<a href="#products">
+<button class="btn">कलेक्शन देखें</button>
+</a>
+</div>
+
+<section id="products">
+<h2>हमारा कलेक्शन</h2>
+<div class="products" id="productList"></div>
+</section>
+
+<section id="admin">
+<h2>एडमिन पैनल</h2>
+<div class="admin">
+<h3>नया सामान जोड़ें</h3>
+
+<input id="pname" placeholder="सामान का नाम">
+
+<input id="pprice" type="number" placeholder="कीमत ₹">
+
+<input id="pimage" placeholder="फोटो का लिंक">
+
+<button class="btn" onclick="addProduct()">
+सामान जोड़ें
+</button>
+
+<p id="message"></p>
+</div>
+</section>
+
+<footer>
+<h3>HEMENDRA JEWELS</h3>
+<p>Purity • Trust • Tradition</p>
+<p>Ahmedabad, Gujarat</p>
+<p>© 2026 Hemendra Jewels</p>
+</footer>
+
+<script>
+let products = JSON.parse(
+ localStorage.getItem("hjproducts") || "[]"
+);
+
+function showProducts(){
+ let box=document.getElementById("productList");
+ box.innerHTML="";
+
+ if(products.length===0){
+ box.innerHTML="<p>जल्द ही हमारा कलेक्शन यहाँ आएगा।</p>";
+ }
+
+ products.forEach((p,i)=>{
+ box.innerHTML+=`
+ <div class="product">
+ <img src="${p.image || 'https://placehold.co/300x200?text=Jewellery'}"
+ onerror="this.src='https://placehold.co/300x200?text=Jewellery'">
+ <h3>${p.name}</h3>
+ <p class="price">₹${p.price}</p>
+ <button class="btn" onclick="alert('ऑर्डर के लिए दुकान से संपर्क करें।')">
+ ऑर्डर करें
+ </button>
+ </div>`;
+ });
+}
+
+function addProduct(){
+ let name=document.getElementById("pname").value.trim();
+ let price=document.getElementById("pprice").value;
+ let image=document.getElementById("pimage").value.trim();
+
+ if(!name || !price){
+ document.getElementById("message").innerText=
+ "नाम और कीमत भरना जरूरी है।";
+ return;
+ }
+
+ products.push({name,price,image});
+ localStorage.setItem("hjproducts",JSON.stringify(products));
+
+ document.getElementById("pname").value="";
+ document.getElementById("pprice").value="";
+ document.getElementById("pimage").value="";
+ document.getElementById("message").innerText=
+ "सामान जोड़ दिया गया!";
+
+ showProducts();
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
